@@ -26,6 +26,7 @@ public class ObterCategoriaPorIdHandler
 
     public async Task<CategoriaResposta?> Executar(int id)
     {
+        // Busca categoria pelo seu id
         var categoria = await _bancoDeDados.Categorias
             .Where(c => c.Id == id)
             .Select(c => new CategoriaResposta(
